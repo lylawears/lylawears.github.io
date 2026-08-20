@@ -92,7 +92,7 @@ export default function ProductDetails() {
       {relatedProducts.length > 0 && (
         <div className="mt-24 pt-16 border-t border-beige">
           <h2 className="font-serif text-3xl mb-10 text-center">You May Also Like</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {relatedProducts.map(product => (
               <ProductCard key={product.id} product={product} />
             ))}

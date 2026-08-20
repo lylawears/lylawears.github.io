@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, Menu, X } from 'lucide-react';
+import { Search, Menu, X, ShoppingBag } from 'lucide-react';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,23 +19,22 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-beige">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <Link to="/" className="font-serif text-3xl font-medium tracking-tight text-primary">
-          lumi.
+        <Link to="/" className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-primary whitespace-nowrap flex-shrink-0">
+          Lyla Wears
         </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          <Link to="/shop" className="text-sm font-medium hover:text-muted transition-colors">Shop All</Link>
           <Link to="/shop?category=Makeup" className="text-sm font-medium hover:text-muted transition-colors">Makeup</Link>
           <Link to="/shop?category=Skincare" className="text-sm font-medium hover:text-muted transition-colors">Skincare</Link>
           <Link to="/about" className="text-sm font-medium hover:text-muted transition-colors">About</Link>
         </nav>
 
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center gap-3">
           <form onSubmit={handleSearch} className="relative">
-            <input 
-              type="text" 
-              placeholder="Search..." 
+            <input
+              type="text"
+              placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="bg-white border border-beige rounded-full py-1.5 pl-4 pr-10 text-sm focus:outline-none focus:ring-1 focus:ring-muted w-48 transition-all focus:w-64"
@@ -44,21 +43,38 @@ export default function Header() {
               <Search className="w-4 h-4" />
             </button>
           </form>
+          {/* Primary CTA — a real button, not a text link, since this is the
+              single most important click on the site */}
+          <Link
+            to="/shop"
+            className="flex items-center gap-1.5 bg-charcoal text-white text-sm font-medium px-4 py-2 rounded-full hover:bg-primary transition-colors whitespace-nowrap"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" /> Shop Now
+          </Link>
         </div>
 
-        {/* Mobile Toggle */}
-        <button className="md:hidden p-2 -mr-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile: Shop button always visible next to hamburger, so it never
+            requires opening the menu */}
+        <div className="md:hidden flex items-center gap-2">
+          <Link
+            to="/shop"
+            className="flex items-center gap-1.5 bg-charcoal text-white text-xs font-medium px-3 py-2 rounded-full"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" /> Shop
+          </Link>
+          <button className="p-2 -mr-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="md:hidden absolute top-16 w-full bg-white border-b border-beige p-4 shadow-lg">
           <form onSubmit={handleSearch} className="relative mb-6">
-            <input 
-              type="text" 
-              placeholder="Search products..." 
+            <input
+              type="text"
+              placeholder="Search products..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-background border border-beige rounded-full py-3 pl-4 pr-10 text-sm focus:outline-none"

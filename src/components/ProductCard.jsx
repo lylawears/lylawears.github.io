@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, Star } from 'lucide-react';
+import { ExternalLink, Star, ShoppingBag } from 'lucide-react';
 
 export default function ProductCard({ product }) {
   return (
@@ -10,14 +10,29 @@ export default function ProductCard({ product }) {
             {product.tags[0]}
           </span>
         )}
-        <img 
-          src={product.image} 
+        <img
+          src={product.image}
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
+        {/* Quick-shop shortcut directly on the image: skips the detail page
+            entirely for anyone who already knows they want it. stopPropagation
+            + preventDefault keep the parent Link (to product details) from
+            also firing. */}
+        <a
+          href={product.affiliateUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => { e.stopPropagation(); e.preventDefault(); window.open(product.affiliateUrl, '_blank', 'noopener,noreferrer'); }}
+          className="absolute top-3 right-3 z-10 bg-white/90 backdrop-blur-sm p-2 rounded-full text-primary hover:bg-charcoal hover:text-white transition-colors shadow-sm"
+          aria-label={`Shop ${product.name} now`}
+          title="Shop now"
+        >
+          <ShoppingBag className="w-3.5 h-3.5" />
+        </a>
       </Link>
-      
+
       <div className="p-5 flex flex-col flex-grow">
         <div className="flex justify-between items-start mb-1">
           <span className="text-xs font-medium text-muted uppercase tracking-wider">{product.brand}</span>
@@ -26,11 +41,11 @@ export default function ProductCard({ product }) {
             {product.rating}
           </div>
         </div>
-        
+
         <Link to={`/product/${product.id}`} className="hover:text-muted transition-colors">
           <h3 className="font-serif text-lg leading-snug mb-2 line-clamp-2">{product.name}</h3>
         </Link>
-        
+
         <div className="mt-auto pt-4 flex items-center justify-between">
           <div className="flex items-baseline gap-2">
             <span className="font-medium text-primary">${product.price.toFixed(2)}</span>
@@ -38,8 +53,8 @@ export default function ProductCard({ product }) {
               <span className="text-sm text-muted line-through">${product.originalPrice.toFixed(2)}</span>
             )}
           </div>
-          
-          <a 
+
+          <a
             href={product.affiliateUrl}
             target="_blank"
             rel="noopener noreferrer"
